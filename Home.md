@@ -1,5 +1,9 @@
 # CLOVER: Continuous Lifetime Optimisation of Variable Electricity Resources
 
+## Contents
+
+* [General Setup](#general-setup)
+
 ## Overview
 
 ### About CLOVER
@@ -18,4 +22,4 @@ Fundamentally, CLOVER is an energy balance model which accounts for the generati
 
 ## Learn more
 
-The CLOVER wiki is currently under development. Please refer to the [CLOVER repository](https://github.com/CLOVER-energy/CLOVER) for the latest README and advice on how to set up and use CLOVER. 
+The CLOVER wiki is currently under development. Please refer to the [CLOVER repository](https://github.com/CLOVER-energy/CLOVER) for the latest README and advice on how to set up and use CLOVER.
