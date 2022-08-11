@@ -11,6 +11,8 @@ CLOVER has the functionality to build load profiles from the bottom-up, summaris
 7. Calculate the total load profile of the community.
 This process is performed by the Load module, described in this section. The terms device and appliance are used interchangeably, meaning any piece of equipment that uses electricity, and specific meanings of other similar terms (for example usage and utilisation) will be made explicit where relevant.
 
+CLOVER is also capable of using a pre-built load profile, though this must be in the correct format for CLOVER to correctly process it. If you have your own load data, or the stochastic generation that CLOVER carries out is not applicable to your use case, skip to the [Bringing your own load](#Bringing-your-own-load) section.
+
 ## Input files
 ### Devices YAML
 CLOVER allows the user to include as many devices as desired in their load profile. These are inputted using the `devices.yaml` in the `inputs/load` directory for the given location, which can be edited directly to add and remove devices, or to change their properties. Let’s look at a device that has been included for Bahraich:
@@ -134,6 +136,38 @@ CLOVER allows for load profiles to be generated without running a simulation or 
   clover -l <location_name>
   ```
 where you replace `<location_name>` with the name of your location.
+
+## Bringing your own load
+If you have your own pre-built load profile, you can use this in CLOVER. However, it will need to conform to the standard `.csv` profile which CLOVER is expecting:
+* It will need to cover the entire length of your simulation period. If you are planning on simulating, e.g., 1 year, but you may cover 2 years at some point, it is recommended to generate and use a two-year profile in order to avoid errors;
+* It will need to have headings that match up to what CLOVER is expecting, namely, the device types: `domestic`, `commercial` and `public`.
+
+The first few lines of an example `total_load.csv` file, to which your load file will need to conform, are given below:
+
+```csv
+,domestic,commercial,public
+0,389.0,0.0,500.0
+1,340.0,0.0,500.0
+2,644.0,0.0,500.0
+3,385.0,0.0,0.0
+4,381.0,200.0,0.0
+5,370.0,0.0,0.0
+6,740.0,200.0,0.0
+7,80.0,700.0,0.0
+8,320.0,1300.0,0.0
+9,640.0,200.0,0.0
+10,355.0,1300.0,0.0
+11,1630.0,1300.0,0.0
+12,1400.0,550.0,0.0
+13,890.0,1850.0,0.0
+14,365.0,1450.0,0.0
+15,610.0,1150.0,0.0
+16,375.0,2050.0,0.0
+17,1074.0,1150.0,0.0
+18,1734.0,350.0,500.0
+```
+
+If you encounter errors in generating your own profile, you can, as a first port of call, get CLOVER to auto-generate a profile based on your `device` information, and look for discrepancies. If you still encounter issues, and the standard error messages are unable to help you diagnose the issue, it is recommended that you contact the CLOVER development team.
 
 ## Troubleshooting
 Most of the processes for generating load profile are automated but there are ample opportunities for simple mistakes when inputting the data which will cause errors. Solving the issues is normally simple but finding where they appear can be much harder, so if they come up:
