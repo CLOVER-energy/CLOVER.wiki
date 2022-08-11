@@ -2,7 +2,8 @@
 
 ## Contents
 
-* [General Setup](#general-setup)
+* [General Setup](https://github.com/CLOVER-energy/CLOVER/wiki/General-Setup)
+* [Electricity Generation](https://github.com/CLOVER-energy/CLOVER/wiki/Electricity-Generation)
 
 ## Overview
 
