@@ -1,9 +1,11 @@
 # CLOVER: Continuous Lifetime Optimisation of Variable Electricity Resources
 
-## Contents
+## Walkthrough
+In order to get the best understanding of CLOVER, how it works, and how to use it, it is recommended that you first read this page (Home), and then proceed through the wiki in the order below. You can either read through the wiki in full, start-to-finish, or you can work through your own code in parallel whilst reading through.
 
 * [General Setup](https://github.com/CLOVER-energy/CLOVER/wiki/General-Setup)
 * [Electricity Generation](https://github.com/CLOVER-energy/CLOVER/wiki/Electricity-Generation)
+* [Load Profiles](https://github.com/CLOVER-energy/CLOVER/wiki/Load-Profiles)
 
 ## Overview
 
