@@ -130,4 +130,134 @@ File | Purpose
 `transmission_inputs.yaml` | Defines a series of components which, at an abstract level, are concerned with the transmission of some resource from some location to another. Currently, water pumps are the primary use of this file, though it is anticipated that transmission systems such as Pylons could be included here
 
 ## Scenario inputs
-🚧 🚧 🚧 🚧 🚧
+The inputs which describe the situation we are investigating are provided in the `scenario_inputs.yaml` file in the `inputs/scenario` directory of your location folder. These describe parameters such as the types of technologies that are being used in the system and the loads that are being met. Let’s take a look at the default inputs for Bahraich:
+
+```yaml
+---
+################################################################################
+# scenario_inputs.yaml - Parameters for specifying a scenario.                 #
+#                                                                              #
+# Author: Phil Sandwell, Ben Winchester                                        #
+# Copyright: Phil Sandwell & Ben Winchester, 2021                              #
+# Date created: 14/07/2021                                                     #
+# License: Open source                                                         #
+################################################################################
+
+scenarios:
+  - name: default
+    pv: true # "true" or "false"
+    battery: true # "true" or "false"
+    diesel:
+      mode: backup # "backup" or "disabled" currently supported
+      backup:
+        threshold: 0.1 # Maximum acceptible blackouts (0.0-1.0)
+    grid: true # "true" or "false"
+    grid_type: bahraich # The grid profile to use
+    prioritise_self_generation: true # "true" or "false"
+    demands:
+      domestic: true # "true" or "false"
+      commercial: true # "true" or "false"
+      public: true # "true" or "false"
+    distribution_network: dc # DC ("dc") or AC ("ac") distribution network
+    resource_types:
+      - electric_power
+```
+
+Many of these variables are straightforward, but the table below describes them explicitly.
+
+Variable | Explanation
+--- | ---
+`name` | The unique name of the scenario. You can define multiple scenarios in this file, but each must have a unique name
+`pv` | Whether solar PV is available (`true`, `on` or `yes`) or not (`false`, `off` or `no`)
+`battery` | Whether battery storage is available (`true`, `on` or `yes`) or not (`false`, `off` or `no`)
+`diesel` | Defines a diesel generator:
+`diesel: mode` | The mode of operation of the generator, can be `backup`, where the generator is used to supplement blackouts in electricity supply, or `disabled` if you do not wish to look at diesel
+`diesel: backup: threshold` | The blackout threshold which the diesel generator is used to achieve
+`grid` | Whether the national grid is available (`true`, `on` or `yes`) or not (`false`, `off` or `no`)
+`grid_type` | The name of the grid to use. These grids should be defined, as per the [Electricity generation](#Electricity-Generation) page, within the grid-inputs csv file. The name selected here must match a name within that file
+`prioritise_self_generation` | Whether to prioritise local generation (`true`, `on` or `yes`) or energy from the grid (`false`, `off` or `no`)
+`demands` | Which demands to consider
+`demands: domestic` | Whether Domestic loads are included in the load profile (`true`, `on` or `yes`) or not (`false`, `off` or `no`)
+`demands: commercial` | Whether Commercial loads are included in the load profile (`true`, `on` or `yes`) or not (`false`, `off` or `no`)
+`demands: public` | Whether Public loads are included in the load profile (`true`, `on` or `yes`) or not (`false`, `off` or `no`)
+`distribution_network` | Whether an AC or DC distribtion network is used to transmit electricity
+`resource_types` | Which resource types to consider. This can be `electric_power`, `cooling`, `hot_water` or `clean_water`. **NOTE:** If you are looking at other resource types, you will need to ensure that each of the input files are setup correctly for these.
+
+## Running a simulation
+To run a simulation, we can use the `-sim` or `--simulation` option on the command-line. When doing so, we will need to tell CLOVER what sizes of components we are looking at, namely, the installed capacity of PV panels and batteries. The other components, such as the diesel generator and grid, are sized automatically by CLOVER:
+
+* If you have run a git clone to download CLOVER, you will run the code as before:
+  ```bash
+  python -m src.clover -sim <location_name> -pv <pv_system_size> -b <battery_system_size>
+  ```
+* or, on a linux machine,
+  ```bash
+  ./bin/clover.sh -sim <location_name> -pv <pv_system_size> -b <battery_system_size>
+  ```
+* or, if you have installed the `clover-energy` package:
+  ```bash
+  clover -sim <location_name> -pv <pv_system_size> -b <battery_system_size>
+  ```
+
+Provided all of your input files have been setup correctly, you will see a similar output to this displayed:
+
+```bash
+$ python -u -m src.clover -l debug -sim -pv 20 -b 5
+
+
+        (((((*    /(((
+        ((((((( ((((((((
+   (((((((((((( ((((((((((((
+   ((((((((((((*(((((((((((((       _____ _      ______      ________ _____
+     *((((((((( ((((((((((((       / ____| |    / __ \ \    / /  ____|  __ \
+   (((((((. /((((((((((/          | |    | |   | |  | \ \  / /| |__  | |__) |
+ ((((((((((((((((((((((((((,      | |    | |   | |  | |\ \/ / |  __| |  _  /
+ (((((((((((*  (((((((((((((      | |____| |___| |__| | \  /  | |____| | \ \
+   ,(((((((. (  (((((((((((/       \_____|______\____/   \/   |______|_|  \_\
+   .((((((   (   ((((((((
+             /     (((((
+             ,
+              ,
+               (
+                 (
+                   (
+
+
+
+       Continuous Lifetime Optimisation of Variable Electricity Resources
+                         Copyright Phil Sandwell, 2018
+                                 Version 5.1.0                                 
+
+                         For more information, contact
+                   Phil Sandwell (philip.sandwell@gmail.com),
+                    Hamish Beath (hamishbeath@outlook.com),
+               or Ben Winchester (benedict.winchester@gmail.com)
+
+
+A single CLOVER simulation will be run for debug
+Verifying location information ................................    [   DONE   ]
+Parsing input files ...........................................    [   DONE   ]
+Generating necessary profiles
+solar profiles: 100%|██████████████████████| 10/10 [00:00<00:00, 4767.88year/s]
+electric load profiles: 100%|██████████████| 20/20 [00:02<00:00,  9.11device/s]
+total load profile: 100%|████████████████| 20/20 [00:00<00:00, 1749.89device/s]
+grid profiles: 100%|███████████████████████████| 5/5 [00:00<00:00, 17.39grid/s]
+Generating necessary profiles .................................    [   DONE   ]
+Beginning CLOVER simulation runs ..............................    
+Running a simulation with:
+- 20.0 kWp of PV
+- 5.0 kWh of storage
+simulations: 100%|███████████████████████| 3/3 [00:10<00:00, 10.15s/simulation]
+Beginning CLOVER simulation runs ..............................    [   DONE   ]                                                         
+Time taken for simulations: 0.331 s/year
+Finished. See locations/debug/outputs for output files.
+```
+
+What CLOVER has done is mostly written here:
+* CLOVER has checked that your location contains all of the files needed and that your command-line parameters match up correctly,
+* The input files within your location have been parsed,
+* If you haven't already downloaded your solar profiles by running CLOVER without the `-sim` flag, CLOVER will now go and fetch these from the renewables.ninja web interface. Otherwise, they will simply be read in and verified that they contain the correct information,
+* The electric load profiles for your location will be generated and checked,
+* along with the total load profile for the electric load of your system,
+* CLOVER then runs simulations as per the `simulations.yaml` file. In our example, we set up three simulations to run, one for 20 years, and two for one-year each. Each of these will be shown as it runs with a progress bar as CLOVER iterates through the system performing an hourly calcultion,.
+* CLOVER then displays the average time taken for each year of simulation time.
