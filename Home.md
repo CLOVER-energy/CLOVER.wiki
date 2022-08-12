@@ -6,6 +6,7 @@ In order to get the best understanding of CLOVER, how it works, and how to use i
 * [General Setup](https://github.com/CLOVER-energy/CLOVER/wiki/General-Setup)
 * [Electricity Generation](https://github.com/CLOVER-energy/CLOVER/wiki/Electricity-Generation)
 * [Load Profiles](https://github.com/CLOVER-energy/CLOVER/wiki/Load-Profiles)
+* [Simulation](https://github.com/CLOVER-energy/CLOVER/wiki/Simulation)
 
 ## Overview
 
