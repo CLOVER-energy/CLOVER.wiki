@@ -261,3 +261,261 @@ What CLOVER has done is mostly written here:
 * along with the total load profile for the electric load of your system,
 * CLOVER then runs simulations as per the `simulations.yaml` file. In our example, we set up three simulations to run, one for 20 years, and two for one-year each. Each of these will be shown as it runs with a progress bar as CLOVER iterates through the system performing an hourly calcultion,.
 * CLOVER then displays the average time taken for each year of simulation time.
+
+### Output files
+When running a simulation, CLOVER will typically output two files: `simulation_output_{number}.csv` and `info_file.json`. We'll take a look at these files.
+
+#### Simulation outputs CSV
+This file gives the performance of the system at an hourly resolution, with the first 24 hours of the simulation shown here and rounded to three decimal places for convenience. The first 24 hours of the file:
+```csv
+,Load energy (kWh),Total energy used (kWh),Power consumed providing electricity (kWh),Unmet energy (kWh),Blackouts,Renewables energy used (kWh),Storage energy supplied (kWh),Grid energy (kWh),Diesel energy (kWh),Diesel times,Diesel fuel usage (l),Storage profile (kWh),PV energy supplied (kWh),Renewables energy supplied (kWh),Hourly storage (kWh),Electricity deficit (kWh),Dumped energy (kWh),Battery health,Households,Kerosene lamps,Kerosene mitigation
+0,0.9073684210526316,0.9073684210526316,0.9073684210526316,0.0,0.0,0.0,0.9073684210526316,0.0,0.0,0.0,0.0,-0.9073684210526316,0.0,0.0,3.592631578947368,0.0,0.0,0.9999758035087719,100,0.0,78.0
+1,0.9336842105263159,0.9336842105263159,0.9336842105263159,0.0,0.0,0.0,0.0,0.9336842105263159,0.0,0.0,0.0,0.0,0.0,0.0,3.5782610526315786,0.0,0.0,0.9999758035087719,100,0.0,83.0
+2,0.9610526315789475,0.8684000398891967,0.8684000398891967,0.09265259168975082,1.0,0.0,0.8684000398891967,0.0,0.0,0.0,0.0,-0.9610526315789475,0.0,0.0,2.6955479685318555,0.0,0.0,0.9999526461743748,100,73.0,0.0
+3,0.36631578947368426,0.36631578947368426,0.36631578947368426,0.0,0.0,0.0,0.0,0.36631578947368426,0.0,0.0,0.0,0.0,0.0,0.0,2.684765776657728,0.0,0.0,0.9999526461743748,100,0.0,75.0
+4,0.37894736842105264,0.3988919667590025,0.3988919667590025,0.0,0.0,0.0,0.3988919667590025,0.0,0.0,0.0,0.0,-0.37894736842105264,0.0,0.0,2.2751347467920944,0.0,0.0,0.9999420090552613,100,0.0,77.0
+5,0.40210526315789474,0.40210526315789474,0.40210526315789474,0.0,0.0,0.0,0.0,0.40210526315789474,0.0,0.0,0.0,0.0,0.0,0.0,2.266034207804926,0.0,0.0,0.9999420090552613,100,0.0,87.0
+6,0.49578947368421056,0.49578947368421056,0.49578947368421056,0.0,0.0,0.0,0.0,0.49578947368421056,0.0,0.0,0.0,0.0,0.0,0.0,2.2569700709737064,0.0,0.0,0.9999420090552613,100,0.0,64.0
+7,0.09473684210526316,0.09473684210526316,0.09473684210526316,0.0,0.0,0.09473684210526316,0.0,-0.0,0.0,0.0,0.0,0.06771185977829845,0.1624487018835616,0.1624487018835616,2.312268457479195,0.0,0.0,0.9999420090552613,100,0.0,0.0
+8,2.605263157894737,2.605263157894737,2.605263157894737,0.0,0.0,2.605263157894737,0.0,-0.0,0.0,0.0,0.0,0.7159065115116547,3.321169669406392,3.321169669406392,2.98313056958535,0.0,0.0,0.9999420090552613,100,0.0,0.0
+9,1.5526315789473686,1.5526315789473686,1.5526315789473686,0.0,0.0,1.5526315789473686,0.0,-0.0,0.0,0.0,0.0,6.010240719511533,7.562872298458902,7.562872298458902,3.75490259690407,0.0,0.0,0.9999420090552613,100,0.0,0.0
+10,2.9473684210526314,2.9473684210526314,2.9473684210526314,0.0,0.0,2.9473684210526314,0.0,-0.0,0.0,0.0,0.0,7.720059803262435,10.667428224315067,10.667428224315067,4.499739040748676,0.0,0.023848495364839017,0.9999420090552613,100,0.0,0.0
+11,3.242105263157895,3.242105263157895,3.242105263157895,0.0,0.0,3.242105263157895,0.0,-0.0,0.0,0.0,0.0,9.158089024684571,12.400194287842467,12.400194287842467,4.499739040748676,0.0,0.7657055934340669,0.9999420090552613,100,0.0,0.0
+12,0.7842105263157896,0.7842105263157896,0.7842105263157896,0.0,0.0,0.7842105263157896,0.0,-0.0,0.0,0.0,0.0,12.44625823190339,13.230468758219178,13.230468758219178,4.499739040748676,0.0,0.7657055934340669,0.9999420090552613,100,0.0,0.0
+13,1.8157894736842106,1.8157894736842106,1.8157894736842106,0.0,0.0,1.8157894736842106,0.0,-0.0,0.0,0.0,0.0,10.764873824203915,12.580663297888126,12.580663297888126,4.499739040748676,0.0,0.7657055934340669,0.9999420090552613,100,0.0,0.0
+14,2.2315789473684213,2.2315789473684213,2.2315789473684213,0.0,0.0,2.2315789473684213,0.0,-0.0,0.0,0.0,0.0,8.489949701261715,10.721528648630136,10.721528648630136,4.499739040748676,0.0,0.7657055934340669,0.9999420090552613,100,0.0,0.0
+15,1.936842105263158,1.936842105263158,1.936842105263158,0.0,0.0,1.936842105263158,0.0,-0.0,0.0,0.0,0.0,5.589879010319034,7.526721115582192,7.526721115582192,4.499739040748676,0.0,0.7657055934340669,0.9999420090552613,100,0.0,0.0
+16,1.5157894736842108,1.5157894736842108,1.5157894736842108,0.0,0.0,1.5157894736842108,0.0,-0.0,0.0,0.0,0.0,1.9497472276856516,3.4655367013698624,3.4655367013698624,4.499739040748676,0.0,0.7657055934340669,0.9999420090552613,100,0.0,0.0
+17,2.641052631578948,2.641052631578948,2.641052631578948,0.0,0.0,0.30684404514840186,0.0,2.334208586430546,0.0,0.0,0.0,0.0,0.30684404514840186,0.30684404514840186,4.481740084585682,0.0,0.0,0.9999420090552613,100,0.0,105.0
+18,4.636842105263159,4.636842105263159,4.636842105263159,0.0,0.0,0.0,0.868370692074306,0.0,3.768471413188853,1.0,2.52,-4.636842105263159,0.0,0.0,3.5954424321730327,0.0,0.0,0.9999188525034727,100,0.0,339.0
+19,2.385263157894737,0.868350582437226,0.868350582437226,1.516912575457511,1.0,0.0,0.868350582437226,0.0,0.0,0.0,0.0,-2.385263157894737,0.0,0.0,2.7127100800071147,0.0,0.0,0.999895696487941,100,336.0,0.0
+20,2.88,2.88,2.88,0.0,0.0,0.0,0.7020678467112043,0.0,2.1779321532887956,1.0,2.52,-2.88,0.0,0.0,1.9997913929758822,0.16626262655463897,0.0,0.9998769746786954,100,0.0,339.0
+21,3.215789473684211,3.215789473684211,3.215789473684211,0.0,0.0,0.0,0.0,3.215789473684211,0.0,0.0,0.0,0.0,0.0,0.0,1.9997539493573908,0.00796172195341227,0.0,0.9998769746786954,100,0.0,284.0
+22,1.6947368421052633,0.0,0.0,1.6947368421052633,1.0,0.0,0.0,0.0,0.0,0.0,0.0,-1.6947368421052633,0.0,0.0,1.9997539493573908,0.8763132306499808,0.0,0.9998769746786954,100,146.0,0.0
+23,1.2442105263157894,1.2442105263157894,1.2442105263157894,0.0,0.0,0.0,0.0,1.2442105263157894,0.0,0.0,0.0,0.0,0.0,0.0,1.9997539493573908,0.007999015797429676,0.0,0.9998769746786954,100,0.0,97.0
+```
+
+This file may look daunting if opened like this in a text editor! We'll open it in a spreadsheet editor of our choice.
+
+| |Load energy (kWh) |Total energy used (kWh)|Power consumed providing electricity (kWh)|Unmet energy (kWh)|Blackouts|Renewables energy used (kWh)|Storage energy supplied (kWh)|Grid energy (kWh) |Diesel energy (kWh)|Diesel times|Diesel fuel usage (l)|Storage profile (kWh)|PV energy supplied (kWh)|Renewables energy supplied (kWh)|Hourly storage (kWh)|Electricity deficit (kWh)|Dumped energy (kWh)|Battery health    |Households|Kerosene lamps|Kerosene mitigation|
+|------|------------------|-----------------------|------------------------------------------|------------------|---------|----------------------------|-----------------------------|------------------|-------------------|------------|---------------------|---------------------|------------------------|--------------------------------|--------------------|-------------------------|-------------------|------------------|----------|--------------|-------------------|
+|0     |0.9073684210526316|0.9073684210526316     |0.9073684210526316                        |0.0               |0.0      |0.0                         |0.9073684210526316           |0.0               |0.0                |0.0         |0.0                  |-0.9073684210526316  |0.0                     |0.0                             |3.592631578947368   |0.0                      |0.0                |0.9999758035087719|100       |0.0           |78.0               |
+|1     |0.9336842105263159|0.9336842105263159     |0.9336842105263159                        |0.0               |0.0      |0.0                         |0.0                          |0.9336842105263159|0.0                |0.0         |0.0                  |0.0                  |0.0                     |0.0                             |3.5782610526315786  |0.0                      |0.0                |0.9999758035087719|100       |0.0           |83.0               |
+|2     |0.9610526315789475|0.8684000398891967     |0.8684000398891967                        |0.09265259168975082|1.0      |0.0                         |0.8684000398891967           |0.0               |0.0                |0.0         |0.0                  |-0.9610526315789475  |0.0                     |0.0                             |2.6955479685318555  |0.0                      |0.0                |0.9999526461743748|100       |73.0          |0.0                |
+|3     |0.36631578947368426|0.36631578947368426    |0.36631578947368426                       |0.0               |0.0      |0.0                         |0.0                          |0.36631578947368426|0.0                |0.0         |0.0                  |0.0                  |0.0                     |0.0                             |2.684765776657728   |0.0                      |0.0                |0.9999526461743748|100       |0.0           |75.0               |
+|4     |0.37894736842105264|0.3988919667590025     |0.3988919667590025                        |0.0               |0.0      |0.0                         |0.3988919667590025           |0.0               |0.0                |0.0         |0.0                  |-0.37894736842105264 |0.0                     |0.0                             |2.2751347467920944  |0.0                      |0.0                |0.9999420090552613|100       |0.0           |77.0               |
+|5     |0.40210526315789474|0.40210526315789474    |0.40210526315789474                       |0.0               |0.0      |0.0                         |0.0                          |0.40210526315789474|0.0                |0.0         |0.0                  |0.0                  |0.0                     |0.0                             |2.266034207804926   |0.0                      |0.0                |0.9999420090552613|100       |0.0           |87.0               |
+|6     |0.49578947368421056|0.49578947368421056    |0.49578947368421056                       |0.0               |0.0      |0.0                         |0.0                          |0.49578947368421056|0.0                |0.0         |0.0                  |0.0                  |0.0                     |0.0                             |2.2569700709737064  |0.0                      |0.0                |0.9999420090552613|100       |0.0           |64.0               |
+|7     |0.09473684210526316|0.09473684210526316    |0.09473684210526316                       |0.0               |0.0      |0.09473684210526316         |0.0                          |-0.0              |0.0                |0.0         |0.0                  |0.06771185977829845  |0.1624487018835616      |0.1624487018835616              |2.312268457479195   |0.0                      |0.0                |0.9999420090552613|100       |0.0           |0.0                |
+|8     |2.605263157894737 |2.605263157894737      |2.605263157894737                         |0.0               |0.0      |2.605263157894737           |0.0                          |-0.0              |0.0                |0.0         |0.0                  |0.7159065115116547   |3.321169669406392       |3.321169669406392               |2.98313056958535    |0.0                      |0.0                |0.9999420090552613|100       |0.0           |0.0                |
+|9     |1.5526315789473686|1.5526315789473686     |1.5526315789473686                        |0.0               |0.0      |1.5526315789473686          |0.0                          |-0.0              |0.0                |0.0         |0.0                  |6.010240719511533    |7.562872298458902       |7.562872298458902               |3.75490259690407    |0.0                      |0.0                |0.9999420090552613|100       |0.0           |0.0                |
+|10    |2.9473684210526314|2.9473684210526314     |2.9473684210526314                        |0.0               |0.0      |2.9473684210526314          |0.0                          |-0.0              |0.0                |0.0         |0.0                  |7.720059803262435    |10.667428224315067      |10.667428224315067              |4.499739040748676   |0.0                      |0.023848495364839017|0.9999420090552613|100       |0.0           |0.0                |
+|11    |3.242105263157895 |3.242105263157895      |3.242105263157895                         |0.0               |0.0      |3.242105263157895           |0.0                          |-0.0              |0.0                |0.0         |0.0                  |9.158089024684571    |12.400194287842467      |12.400194287842467              |4.499739040748676   |0.0                      |0.7657055934340669 |0.9999420090552613|100       |0.0           |0.0                |
+|12    |0.7842105263157896|0.7842105263157896     |0.7842105263157896                        |0.0               |0.0      |0.7842105263157896          |0.0                          |-0.0              |0.0                |0.0         |0.0                  |12.44625823190339    |13.230468758219178      |13.230468758219178              |4.499739040748676   |0.0                      |0.7657055934340669 |0.9999420090552613|100       |0.0           |0.0                |
+|13    |1.8157894736842106|1.8157894736842106     |1.8157894736842106                        |0.0               |0.0      |1.8157894736842106          |0.0                          |-0.0              |0.0                |0.0         |0.0                  |10.764873824203915   |12.580663297888126      |12.580663297888126              |4.499739040748676   |0.0                      |0.7657055934340669 |0.9999420090552613|100       |0.0           |0.0                |
+|14    |2.2315789473684213|2.2315789473684213     |2.2315789473684213                        |0.0               |0.0      |2.2315789473684213          |0.0                          |-0.0              |0.0                |0.0         |0.0                  |8.489949701261715    |10.721528648630136      |10.721528648630136              |4.499739040748676   |0.0                      |0.7657055934340669 |0.9999420090552613|100       |0.0           |0.0                |
+|15    |1.936842105263158 |1.936842105263158      |1.936842105263158                         |0.0               |0.0      |1.936842105263158           |0.0                          |-0.0              |0.0                |0.0         |0.0                  |5.589879010319034    |7.526721115582192       |7.526721115582192               |4.499739040748676   |0.0                      |0.7657055934340669 |0.9999420090552613|100       |0.0           |0.0                |
+|16    |1.5157894736842108|1.5157894736842108     |1.5157894736842108                        |0.0               |0.0      |1.5157894736842108          |0.0                          |-0.0              |0.0                |0.0         |0.0                  |1.9497472276856516   |3.4655367013698624      |3.4655367013698624              |4.499739040748676   |0.0                      |0.7657055934340669 |0.9999420090552613|100       |0.0           |0.0                |
+|17    |2.641052631578948 |2.641052631578948      |2.641052631578948                         |0.0               |0.0      |0.30684404514840186         |0.0                          |2.334208586430546 |0.0                |0.0         |0.0                  |0.0                  |0.30684404514840186     |0.30684404514840186             |4.481740084585682   |0.0                      |0.0                |0.9999420090552613|100       |0.0           |105.0              |
+|18    |4.636842105263159 |4.636842105263159      |4.636842105263159                         |0.0               |0.0      |0.0                         |0.868370692074306            |0.0               |3.768471413188853  |1.0         |2.52                 |-4.636842105263159   |0.0                     |0.0                             |3.5954424321730327  |0.0                      |0.0                |0.9999188525034727|100       |0.0           |339.0              |
+|19    |2.385263157894737 |0.868350582437226      |0.868350582437226                         |1.516912575457511 |1.0      |0.0                         |0.868350582437226            |0.0               |0.0                |0.0         |0.0                  |-2.385263157894737   |0.0                     |0.0                             |2.7127100800071147  |0.0                      |0.0                |0.999895696487941 |100       |336.0         |0.0                |
+|20    |2.88              |2.88                   |2.88                                      |0.0               |0.0      |0.0                         |0.7020678467112043           |0.0               |2.1779321532887956 |1.0         |2.52                 |-2.88                |0.0                     |0.0                             |1.9997913929758822  |0.16626262655463897      |0.0                |0.9998769746786954|100       |0.0           |339.0              |
+|21    |3.215789473684211 |3.215789473684211      |3.215789473684211                         |0.0               |0.0      |0.0                         |0.0                          |3.215789473684211 |0.0                |0.0         |0.0                  |0.0                  |0.0                     |0.0                             |1.9997539493573908  |0.00796172195341227      |0.0                |0.9998769746786954|100       |0.0           |284.0              |
+|22    |1.6947368421052633|0.0                    |0.0                                       |1.6947368421052633|1.0      |0.0                         |0.0                          |0.0               |0.0                |0.0         |0.0                  |-1.6947368421052633  |0.0                     |0.0                             |1.9997539493573908  |0.8763132306499808       |0.0                |0.9998769746786954|100       |146.0         |0.0                |
+|23    |1.2442105263157894|1.2442105263157894     |1.2442105263157894                        |0.0               |0.0      |0.0                         |0.0                          |1.2442105263157894|0.0                |0.0         |0.0                  |0.0                  |0.0                     |0.0                             |1.9997539493573908  |0.007999015797429676     |0.0                |0.9998769746786954|100       |0.0           |97.0               |
+
+
+Each column represents a variable which we may be interested in, while each row represents an hour of our simulation. In this way, we can either read the data directly from the file, or we can plot it using our chosen plotting tool. The column headers, and hence the various variables saved to this file, are explained here in more detail:
+
+Variable | Explanation
+--- | ---
+Load energy (kWh) | Load energy demanded by the community
+Total energy used (kWh) | Total energy used by the community
+Unmet energy (kWh) | Energy that would have been needed to meet energy demand
+Blackouts | Whether there was a blackout period (1) or not (0)
+Renewables energy used (kWh) | Renewable energy used directly by the community
+Storage energy supplied (kWh) | Energy supplied by battery storage
+Grid energy (kWh) | Energy supplied by the grid network
+Diesel energy (kWh) | Energy supplied by the diesel generator
+Diesel times | Whether the diesel generator was on (1) or off (0)
+Diesel fuel usage (l) | Litres of diesel fuel used
+Storage profile (kWh) | Dummy profile of energy into (+) or out of (-) the battery
+Renewables energy supplied (kWh) | Total renewable energy generation supplied to the system
+Hourly storage (kWh) | Total energy currently stored in the battery
+Dumped energy (kWh) | Energy dumped due to overgeneration when storage is full
+Battery health | Measure of the relative health of the battery
+Households | Number of households currently in the community
+Kerosene lamps | Number of kerosene lamps used
+Kerosene mitigation | Number of kerosene lamps mitigated through power availability
+
+The majority of these variables describe the energy flows within the system, the sources that they come from and the amount of load energy that is being met. Others describe a binary characteristic of whether or not an hour experiences a blackout (defined as any shortfall in service availability during that hour) or if a diesel generator is being used, and others (such as the number of households, kerosene usage and mitigation, and storage profile) are used either in the computation of this function or later functions that rely on this output.
+
+#### Info JSON file
+
+This file provides details of the system that was simulated, including several of the input variables such as the time period being investigated and the solar and storage capacities we used. It also describes three new variables: Final PV size and Final storage size describe the relative capacities of the solar and battery components at the end of the simulation period after accounting for degradation, and Diesel capacity is the minimum diesel generator capacity (in 45  kW) necessary to supply power as a backup system:
+
+```json
+{
+    "simulation_1": {
+        "diesel_capacity": 18.0,
+        "end_year": 20,
+        "final_pv_size": 16.0,
+        "final_storage_size": 3.182,
+        "initial_pv_size": 20.0,
+        "initial_storage_size": 5.0,
+        "input_files": {
+            "batteries": "locations/debug/inputs/simulation/battery_inputs.yaml",
+            "converters": "locations/debug/inputs/generation/conversion_inputs.yaml",
+            "devices": "locations/debug/inputs/load/devices.yaml",
+            "diesel_inputs": "locations/debug/inputs/generation/diesel_inputs.yaml",
+            "energy_system": "locations/debug/inputs/simulation/energy_system.yaml",
+            "finance_inputs": "locations/debug/inputs/impact/finance_inputs.yaml",
+            "generation_inputs": "locations/debug/inputs/generation/generation_inputs.yaml",
+            "ghg_inputs": "locations/debug/inputs/impact/ghg_inputs.yaml",
+            "grid_times": "locations/debug/inputs/generation/grid_times.csv",
+            "location_inputs": "locations/debug/inputs/location_data/location_inputs.yaml",
+            "optimisation_inputs": "locations/debug/inputs/optimisation/optimisation_inputs.yaml",
+            "scenarios": "locations/debug/inputs/scenario/scenario_inputs.yaml",
+            "simularion": "locations/debug/inputs/simulation/simulations.yaml",
+            "solar_inputs": "locations/debug/inputs/generation/solar_generation_inputs.yaml",
+            "transmission_inputs": "locations/debug/inputs/simulation/transmission_inputs.yaml"
+        },
+        "start_year": 0,
+        "analysis_results": {
+            "Average daily diesel energy supplied / kWh": 37.984,
+            "Average daily dumped energy / kWh": 2.699,
+            "Average daily energy consumption / kWh": 112.032,
+            "Average daily grid energy supplied / kWh": 27.337,
+            "Average daily renewables energy suppied / kWh": 81.651,
+            "Average daily renewables energy used / kWh": 44.843,
+            "Average daily stored energy supplied / kWh": 1.867,
+            "Average daily unmet energy / kWh": 2.806,
+            "Average pv generation / kWh/day": 5.0,
+            "Blackouts": 0.1,
+            "Cumulative pv generation / kWh/kWp": 36685.0,
+            "Diesel times": 0.291,
+            "Average grid availability / hours/day": 9.346
+        }
+    },
+    "simulation_2": {
+        "diesel_capacity": 6.0,
+        "end_year": 2,
+        "final_pv_size": 19.8,
+        "final_storage_size": 4.883,
+        "initial_pv_size": 20.0,
+        "initial_storage_size": 5.0,
+        "input_files": {
+            "batteries": "locations/debug/inputs/simulation/battery_inputs.yaml",
+            "converters": "locations/debug/inputs/generation/conversion_inputs.yaml",
+            "devices": "locations/debug/inputs/load/devices.yaml",
+            "diesel_inputs": "locations/debug/inputs/generation/diesel_inputs.yaml",
+            "energy_system": "locations/debug/inputs/simulation/energy_system.yaml",
+            "finance_inputs": "locations/debug/inputs/impact/finance_inputs.yaml",
+            "generation_inputs": "locations/debug/inputs/generation/generation_inputs.yaml",
+            "ghg_inputs": "locations/debug/inputs/impact/ghg_inputs.yaml",
+            "grid_times": "locations/debug/inputs/generation/grid_times.csv",
+            "location_inputs": "locations/debug/inputs/location_data/location_inputs.yaml",
+            "optimisation_inputs": "locations/debug/inputs/optimisation/optimisation_inputs.yaml",
+            "scenarios": "locations/debug/inputs/scenario/scenario_inputs.yaml",
+            "simularion": "locations/debug/inputs/simulation/simulations.yaml",
+            "solar_inputs": "locations/debug/inputs/generation/solar_generation_inputs.yaml",
+            "transmission_inputs": "locations/debug/inputs/simulation/transmission_inputs.yaml"
+        },
+        "start_year": 1,
+        "analysis_results": {
+            "Average daily diesel energy supplied / kWh": 9.779,
+            "Average daily dumped energy / kWh": 5.124,
+            "Average daily energy consumption / kWh": 39.678,
+            "Average daily grid energy supplied / kWh": 8.96,
+            "Average daily renewables energy suppied / kWh": 86.608,
+            "Average daily renewables energy used / kWh": 18.529,
+            "Average daily stored energy supplied / kWh": 2.409,
+            "Average daily unmet energy / kWh": 1.412,
+            "Average pv generation / kWh/day": 5.0,
+            "Blackouts": 0.1,
+            "Cumulative pv generation / kWh/kWp": 36685.0,
+            "Diesel times": 0.206,
+            "Average grid availability / hours/day": 9.389
+        }
+    },
+    "simulation_3": {
+        "diesel_capacity": 6.0,
+        "end_year": 3,
+        "final_pv_size": 19.8,
+        "final_storage_size": 4.883,
+        "initial_pv_size": 20.0,
+        "initial_storage_size": 5.0,
+        "input_files": {
+            "batteries": "locations/debug/inputs/simulation/battery_inputs.yaml",
+            "converters": "locations/debug/inputs/generation/conversion_inputs.yaml",
+            "devices": "locations/debug/inputs/load/devices.yaml",
+            "diesel_inputs": "locations/debug/inputs/generation/diesel_inputs.yaml",
+            "energy_system": "locations/debug/inputs/simulation/energy_system.yaml",
+            "finance_inputs": "locations/debug/inputs/impact/finance_inputs.yaml",
+            "generation_inputs": "locations/debug/inputs/generation/generation_inputs.yaml",
+            "ghg_inputs": "locations/debug/inputs/impact/ghg_inputs.yaml",
+            "grid_times": "locations/debug/inputs/generation/grid_times.csv",
+            "location_inputs": "locations/debug/inputs/location_data/location_inputs.yaml",
+            "optimisation_inputs": "locations/debug/inputs/optimisation/optimisation_inputs.yaml",
+            "scenarios": "locations/debug/inputs/scenario/scenario_inputs.yaml",
+            "simularion": "locations/debug/inputs/simulation/simulations.yaml",
+            "solar_inputs": "locations/debug/inputs/generation/solar_generation_inputs.yaml",
+            "transmission_inputs": "locations/debug/inputs/simulation/transmission_inputs.yaml"
+        },
+        "start_year": 2,
+        "analysis_results": {
+            "Average daily diesel energy supplied / kWh": 11.153,
+            "Average daily dumped energy / kWh": 5.137,
+            "Average daily energy consumption / kWh": 43.268,
+            "Average daily grid energy supplied / kWh": 9.745,
+            "Average daily renewables energy suppied / kWh": 90.618,
+            "Average daily renewables energy used / kWh": 19.96,
+            "Average daily stored energy supplied / kWh": 2.411,
+            "Average daily unmet energy / kWh": 1.7,
+            "Average pv generation / kWh/day": 5.0,
+            "Blackouts": 0.1,
+            "Cumulative pv generation / kWh/kWp": 36685.0,
+            "Diesel times": 0.215,
+            "Average grid availability / hours/day": 9.389
+        }
+    }
+}
+```
+
+Here is the info file that has been outputted by our simulations. `.json` files are structured similar to a python dictionary. If you're not familiar with JSON files, it's recommended that you learn about how they, and Python dictionaries, are structured before running simulations.
+
+Here, we can see that we have three top-level entries: `simulation_1`, `simulation_2` and `simulation_3` for each of the simulations that we ran. These then contain information about the system that was simulated. The information contained within this file has been calculated from the larger [Simulation outputs CSV](#Simulation-outputs-CSV) file and it's primary purpose is to allow you to quickly view your system, its performance, and to see whether the numbers are reasonable and what you expected. If the numbers seem wrong, then it is recommended that you check your input files. For instance, if the `Diesel times` variable seems too high, then your load may be too large, or your renewable capacity undersized.
+
+### Understanding CLOVER's logs
+CLOVER outputs a series of log files as it runs, which can be found in the automatically-generated `logs` directory. If you have downloaded the CLOVER source, or carried out a git clone, then this directory will already exist for you. If you have installed the `clover-energy` package, then, the first time you run a CLOVER script, this directory will be created for you.
+
+CLOVER's logs are not meant to be the main source of information about your energy system, nor are they meant to supplement your outputs. Rather, they provide a useful tool for analysing where CLOVER may have encountered errors or problems along the way. If everything is working correctly, then you shouldn't need to read the logs on a regular basis.
+
+#### Logging levels
+CLOVER utilises several logging levels which you will encounter in the logs:
+* `INFO` - Provides information about how CLOVER is operating, the decisions that have been made based on your various inputs, and generally documents the flow through CLOVER;
+* `WARNING` - If you have set up your input files in such a way that CLOVER will be carrying out non-standard calculations, e.g., you have chosen to simulate a diesel generator connected to a grid only, then CLOVER will warn you. Why would it warn you? Well, in this instance, you would not be using CLOVER as originally intended: CLOVER is primarily a tool for optimising and simulating minigrids, and a diesel-and-grid scenario, where no PV panels or batteries are present, would not follow this main flow;
+* `ERROR` - If CLOVER encounters an error, it will generally save as much helpful information as possible into the log files.
+
+Let's take a brief look into one of CLOVER's log files:
+```log
+11/08/2022 05:40:14 PM: phil_clover: INFO: CLOVER run initiated. Options specified: --location debug -sim -pv 20 -b 5
+11/08/2022 05:40:14 PM: phil_clover: INFO: Command-line arguments successfully parsed.
+11/08/2022 05:40:14 PM: phil_clover: INFO: Command-line arguments successfully validated.
+11/08/2022 05:40:14 PM: phil_clover: INFO: A single CLOVER simulation will be run for locatation 'debug'
+11/08/2022 05:40:14 PM: phil_clover: INFO: Checking location debug.
+11/08/2022 05:40:14 PM: phil_clover: INFO: Parsing input files.
+11/08/2022 05:40:14 PM: phil_clover: INFO: No conversion file, skipping converter parsing.
+11/08/2022 05:40:14 PM: phil_clover: INFO: Conversion inputs successfully parsed.
+11/08/2022 05:40:14 PM: phil_clover: INFO: Kerosene device information found, using in-file information.
+11/08/2022 05:40:14 PM: phil_clover: INFO: Device inputs successfully parsed.
+11/08/2022 05:40:14 PM: phil_clover: INFO: No desalination scenarios files provided, skipping.
+11/08/2022 05:40:14 PM: phil_clover: INFO: No hot-water scenario file provided, skipping.
+11/08/2022 05:40:14 PM: phil_clover: INFO: Scenario inputs successfully parsed.
+11/08/2022 05:40:14 PM: phil_clover: INFO: Optimisation inputs successfully parsed.
+11/08/2022 05:40:14 PM: phil_clover: INFO: Optimisations file successfully parsed.
+11/08/2022 05:40:14 PM: phil_clover: INFO: Energy system inputs successfully parsed.
+...
+```
+
+Here, we can see some of the internal flow of CLOVER: it acknowledges the command-line arguments and checks that they are valid. It then checks the input files and begins parsing them, skipping the conversion inputs file, desalination and hot-water files as we are only looking at electrical systems here. This particular log file continues for over 300 lines, and yours is likely to be a similar length. For the most part, you will not need to access the logs on a regular basis, but they are useful for understanding how CLOVER operates.
