@@ -188,15 +188,15 @@ To run a simulation, we can use the `-sim` or `--simulation` option on the comma
 
 * If you have run a git clone to download CLOVER, you will run the code as before:
   ```bash
-  python -m src.clover -sim <location_name> -pv <pv_system_size> -b <battery_system_size>
+  python -m src.clover -l <location_name> -sim -pv <pv_system_size> -b <battery_system_size>
   ```
 * or, on a linux machine,
   ```bash
-  ./bin/clover.sh -sim <location_name> -pv <pv_system_size> -b <battery_system_size>
+  ./bin/clover.sh -l <location_name> -sim -pv <pv_system_size> -b <battery_system_size>
   ```
 * or, if you have installed the `clover-energy` package:
   ```bash
-  clover -sim <location_name> -pv <pv_system_size> -b <battery_system_size>
+  clover -l <location_name> -sim -pv <pv_system_size> -b <battery_system_size>
   ```
 
 Provided all of your input files have been setup correctly, you will see a similar output to this displayed:
@@ -352,7 +352,7 @@ The majority of these variables describe the energy flows within the system, the
 
 #### Info JSON file
 
-This file provides details of the system that was simulated, including several of the input variables such as the time period being investigated and the solar and storage capacities we used. It also describes three new variables: Final PV size and Final storage size describe the relative capacities of the solar and battery components at the end of the simulation period after accounting for degradation, and Diesel capacity is the minimum diesel generator capacity (in 45  kW) necessary to supply power as a backup system:
+This file provides details of the system that was simulated, including several of the input variables such as the time period being investigated and the solar and storage capacities we used. It also describes three new variables: Final PV size and Final storage size describe the relative capacities of the solar and battery components at the end of the simulation period after accounting for degradation, and Diesel capacity is the minimum diesel generator capacity (in 45� kW) necessary to supply power as a backup system:
 
 ```json
 {
