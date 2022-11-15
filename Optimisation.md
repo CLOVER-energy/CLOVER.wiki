@@ -67,6 +67,11 @@ optimisations:
       - lcue: minimise # Name of the column and whether to maximise/minimise.
     threshold_criteria:
       - blackouts: 0.1 # Max/min value permitted (see guidance)
+  - optimisation_criteria:
+      - lcue: minimise
+    threshold_criteria:
+      - blackouts: 0.05
+    scenario: default
 ```
 
 This file may _look_ like a lot! But, in reality, there is only a small amount of information at the bottom of the file which CLOVER uses. The rest of the file is simply handy information to help you know what valid variables you can use as optimisation and threshold criteria. We'll take a look at the process of the optimisation as a means to understanding these variables.
