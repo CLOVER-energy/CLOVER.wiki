@@ -130,7 +130,7 @@ to not create two panels with the same name to avoid errors occurring
 when running CLOVER.
 
 Visualising solar generation
-\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~
+---
 
 The fetching of solar data from *Renewables.ninja* automatically saves a
 CSV file for us, and we can look at the first day's worth of entries:
@@ -146,12 +146,12 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> print(solar_generation_2007[0:24])
 ```
 
-:::parsed-literal
+```
 Hour kW 0 0 0.000 1 1 0.000 2 2 0.000 3 3 0.000 4 4 0.000 5 5 0.000 6 6
 0.000 7 7 0.009 8 8 0.184 9 9 0.419 10 10 0.591 11 11 0.687 12 12 0.733
 13 13 0.697 14 14 0.594 15 15 0.417 16 16 0.192 17 17 0.017 18 18 0.000
 19 19 0.000 20 20 0.000 21 21 0.000 22 22 0.000 23 23 0.000
-:::
+```
 
 As expected, we start getting solar generation from 6:00 (note that
 Python begins counting from 0, so the hours of the day run from 0 to 23)
