@@ -27,5 +27,3 @@ Fundamentally, CLOVER is an energy balance model which accounts for the generati
 ## Learn more
 
 Please refer to the [CLOVER repository](https://github.com/CLOVER-energy/CLOVER) for the latest README and advice on how to set up and use CLOVER. The CLOVER README and this wiki are the primary sources on CLOVER and its functionality and, like the software itself, are under continuous development.
-
-A user manual, based on a previous version of CLOVER, is [available in the archive](https://github.com/CLOVER-energy/CLOVER/tree/publish/archive) and [online](https://clover-energy.readthedocs.io/en/latest/index.html). This can be used as a reference but many of its functions have been superseded by ongoing developments.
