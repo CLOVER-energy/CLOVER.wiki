@@ -58,7 +58,8 @@ Variable | Explanation
 --- | ---
 `discount_rate` | The discount rate or cost of finance, expressed as a fraction between 0 and 1
 `general_o&m` | General miscellaneous annual costs for the system in $ per year
-`misc: cost` | General miscellaneous annual costs for the system in $ per year
+`misc: capacity_cost` | General miscellaneous capacity costs for the system in $/kWp
+`misc: fixed_cost` | General miscellaneous fixed costs for the system in $
 `bos: cost` | Cost of balance of systems (BOS) components for PV in $/kWp
 `bos: cost_decrease` | The annual cost decrease of BOS components in % per year
 `diesel_fuel: cost` | Cost of diesel fuel in $/litre
