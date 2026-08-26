@@ -150,7 +150,7 @@ scenarios:
     diesel:
       mode: backup # "backup" or "disabled" currently supported
       backup:
-        threshold: 0.1 # Maximum acceptible blackouts (0.0-1.0)
+        threshold: 0.1 # Maximum acceptable blackouts (0.0-1.0)
     grid: true # "true" or "false"
     grid_type: bahraich # The grid profile to use
     prioritise_self_generation: true # "true" or "false"
@@ -159,6 +159,14 @@ scenarios:
       commercial: true # "true" or "false"
       public: true # "true" or "false"
     distribution_network: dc # DC ("dc") or AC ("ac") distribution network
+    shifting:
+      strategy: enabled # "enabled" or "disabled"
+      shifting_period: 24 # the period within which to select loads to schedule
+      weights: # the weightings in the objective function
+        renewables_weight: 0.25
+        priority_weight: 0.25
+        penalty_weight: 0.25
+        device_count_weight: 0.25
     resource_types:
       - electric_power
 ```
@@ -180,7 +188,15 @@ Variable | Explanation
 `demands: domestic` | Whether Domestic loads are included in the load profile (`true`, `on` or `yes`) or not (`false`, `off` or `no`)
 `demands: commercial` | Whether Commercial loads are included in the load profile (`true`, `on` or `yes`) or not (`false`, `off` or `no`)
 `demands: public` | Whether Public loads are included in the load profile (`true`, `on` or `yes`) or not (`false`, `off` or `no`)
-`distribution_network` | Whether an AC or DC distribtion network is used to transmit electricity
+`distribution_network` | Whether an AC or DC distribution network is used to transmit electricity
+`shifting` | Defines the load scheduling strategy
+`shifting: strategy` | Whether flexible loads are considered (`enabled`) or not (`disabled`)
+`shifting: shifting_period` | The iterative time period within which tasks are selected for shifting (an integer)
+`shifting: weights` | The weightings used in the objective function when selecting which hour to shift a load into, should sum to 1
+`shifting: weights: renewables_weight` | The weighting for maximising the hourly renewables available
+`shifting: weights: priority_weight` | The weighting for minimising the assigned hourly cumulative priority scores
+`shifting: weights: penalty_weight` | The weighting for minimising the penalty for shifting the task away from it's original hour
+`shifting: weights: device_count_weight` | The weighting for minimising the assigned hourly count of the device being considered
 `resource_types` | Which resource types to consider. This can be `electric_power`, `cooling`, `hot_water` or `clean_water`. **NOTE:** If you are looking at other resource types, you will need to ensure that each of the input files are setup correctly for these.
 
 ## Running a simulation
