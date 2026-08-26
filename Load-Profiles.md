@@ -45,6 +45,11 @@ CLOVER allows the user to include as many devices as desired in their load profi
   final_ownership: 4
   innovation: 0.04
   imitation: 0.5
+  priority: 1
+  shifting:
+    shiftability: 0
+    shift_limit: 0
+    shift_penalty: 0
   type: domestic
 ```
 
@@ -58,9 +63,14 @@ Variable | Explanation
 `final_ownership` | Average ownership of the device per household at the end of the time period
 `innovation` | Parameter governing new households acquiring device
 `imitation` | Parameter governing households copying others
+`priority` | The relative priority of the device which ranges from non-priority (`0`) to high priority (`1`), considered if load scheduling is enabled
+`shifting` | Defines the flexibility of the device
+`shifting: shiftability` | Whether the device is flexible (`1`) or not (`0`)
+`shifting: shift_limit` | The maximum hours a load can be shifted away from it's original intended hour
+`shifting: shift_penalty` | How convenient it is to shift the device, i.e. a measure of shifting stiffness. Must be &ge; 1.
 `type` | Classification of the device as a `domestic`, `commercial` or `public` device
 
-Take the example of the device `light` given above, which represents an LED bulb. It is available in the load profile (`available: true`), has a power rating of 3 W (`electric_power: 3`), and is classified as a Domestic load (`type: domestic`). At the start of the simulation period there is an average two LED bulbs per household (`initial_ownership: 2`) which, over time, increases to four bulbs per household (Final = 4.00) by the end of the considered time period - which we defined to be to 20 years in our `location.yaml` file.
+Take the example of the device `light` given above, which represents an LED bulb. It is available in the load profile (`available: true`), has a power rating of 3 W (`electric_power: 3`), and is classified as a Domestic load (`type: domestic`) that is not flexible (`shiftability: 0`). At the start of the simulation period there is an average two LED bulbs per household (`initial_ownership: 2`) which, over time, increases to four bulbs per household (Final = 4.00) by the end of the considered time period - which we defined to be to 20 years in our `location.yaml` file.
 
 The two remaining variables describe how quickly the average ownership per household increases: to generalise,
 * Innovation describes how likely a household is to get a new appliance based on how much they like new things
@@ -136,6 +146,9 @@ CLOVER allows for load profiles to be generated without running a simulation or 
   clover -l <location_name>
   ```
 where you replace `<location_name>` with the name of your location.
+
+### Scheduling loads
+If `shifting` is enabled in the [Scenario inputs](https://github.com/CLOVER-energy/CLOVER/wiki/Simulation#simulation-inputs), CLOVER will take the device-specific load profiles that were generated and re-arrange the flexible loads according to the `weights` defined for the scenario.
 
 ## Bringing your own load
 If you have your own pre-built load profile, you can use this in CLOVER. However, it will need to conform to the standard `.csv` profile which CLOVER is expecting:
